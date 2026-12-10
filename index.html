@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RapidRota | Rota diária de entregas em Goiânia</title>
-<meta name="description" content="Van com motorista passando na sua empresa todo dia, no mesmo horário, por um preço fixo mensal. Entregas e coletas em Goiânia, Aparecida e Anápolis.">
+<meta name="description" content="Um motorista exclusivo para a sua empresa, em horário combinado, com coleta e entrega por valor fixo. Saídas de Goiânia, Aparecida e Senador Canedo.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f25c05'/><path d='M14 40h22l6-16H20z' fill='white'/><circle cx='22' cy='44' r='5' fill='%231b1b1f'/><circle cx='40' cy='44' r='5' fill='%231b1b1f'/></svg>">
 <style>
 :root{--laranja:#f25c05;--laranja2:#ff7a2a;--escuro:#16161a;--cinza:#5b5b66;--claro:#f6f5f2;--borda:#e4e2dc}
@@ -23,6 +23,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-1px;max-width:760px}
 .hero h1 em{font-style:normal;color:var(--laranja2)}
 .hero p{font-size:19px;color:#c9c9d1;max-width:640px;margin:20px 0 30px}
+.hero ul{list-style:none;margin:0 0 28px;display:grid;gap:8px;max-width:640px}.hero li{color:#e4e4ea;font-size:17px;padding-left:28px;position:relative}.hero li:before{content:"✓";position:absolute;left:0;color:var(--laranja2);font-weight:800}.hero p.final{color:#fff;font-weight:600;margin:0 0 28px}
 .hero small{display:block;margin-top:16px;color:#9a9aa5;font-size:14px}
 section{padding:72px 0}
 h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.5px;margin-bottom:12px}
@@ -60,7 +61,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <div class="hero"><div class="wrap">
   <h1>Sua rota diária de entregas, <em>no mesmo horário, todo dia</em>.</h1>
-  <p>Uma van com motorista passa na sua empresa em horário combinado, coleta e entrega onde você precisar em Goiânia, Aparecida e Anápolis. Preço fixo por mês, sem contratar funcionário nem manter carro.</p>
+  <p>Um motorista exclusivo para a sua empresa, em horário combinado, com coleta e entrega onde você precisar, partindo de Goiânia, Aparecida ou Senador Canedo.</p>
+  <ul>
+    <li>Você não precisa contratar funcionário.</li>
+    <li>Não paga encargos trabalhistas.</li>
+    <li>Não tem despesa com carro: combustível, manutenção e seguro ficam por nossa conta.</li>
+  </ul>
+  <p class="final">Você diz o que precisa entregar e a gente entrega, por um valor fixo combinado.</p>
   <a class="btn" href="#contato">Receber proposta em 24 h</a>
   <small>Feito para empresas que entregam todo dia, mas não têm volume para uma transportadora grande.</small>
 </div></div>
@@ -129,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <option value="">Escolha</option><option>1 a 5</option><option>6 a 15</option><option>16 a 30</option><option>Mais de 30</option><option>Algumas por semana</option>
         </select></div>
     </div>
-    <div><label for="rota">Para onde vão as entregas?</label><textarea id="rota" name="rota" placeholder="Ex.: Setor Bueno, Campinas, Aparecida, Anápolis..."></textarea></div>
+    <div><label for="rota">Para onde vão as entregas?</label><textarea id="rota" name="rota" placeholder="Ex.: Setor Bueno, Campinas, Aparecida, Senador Canedo..."></textarea></div>
     <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit" id="enviar">Quero minha proposta</button>
     <div id="status" role="status"></div>
