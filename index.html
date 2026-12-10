@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RapidRota | Rota diária de entregas em Goiânia</title>
+<meta name="description" content="Van com motorista passando na sua empresa todo dia, no mesmo horário, por um preço fixo mensal. Entregas e coletas em Goiânia, Aparecida e Anápolis.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f25c05'/><path d='M14 40h22l6-16H20z' fill='white'/><circle cx='22' cy='44' r='5' fill='%231b1b1f'/><circle cx='40' cy='44' r='5' fill='%231b1b1f'/></svg>">
+<style>
+:root{--laranja:#f25c05;--laranja2:#ff7a2a;--escuro:#16161a;--cinza:#5b5b66;--claro:#f6f5f2;--borda:#e4e2dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--escuro);background:#fff;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;text-decoration:none}
+.logo span{color:var(--laranja)}
+.btn{display:inline-block;background:var(--laranja);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--laranja2)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.hero{background:var(--escuro);color:#fff;padding:84px 0 76px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-1px;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--laranja2)}
+.hero p{font-size:19px;color:#c9c9d1;max-width:640px;margin:20px 0 30px}
+.hero small{display:block;margin-top:16px;color:#9a9aa5;font-size:14px}
+section{padding:72px 0}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.5px;margin-bottom:12px}
+.sub{color:var(--cinza);font-size:17px;max-width:680px;margin-bottom:36px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{border:1px solid var(--borda);border-radius:14px;padding:22px;background:#fff}
+.card b{display:block;font-size:17px;margin-bottom:6px}
+.card p{color:var(--cinza);font-size:15px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--laranja);color:#fff;font-weight:800;margin-bottom:12px}
+.alt{background:var(--claro)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:#fff;border:1px solid var(--borda);border-radius:999px;padding:9px 16px;font-size:15px}
+.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--borda)}
+.compare th,.compare td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--borda);font-size:15px}
+.compare th{background:#fafaf8}
+.compare td.ok{color:#0c7a3e;font-weight:700}
+form{display:grid;gap:14px;max-width:620px}
+.row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cfcdc6;border-radius:9px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+#status{font-weight:600;min-height:24px}
+#status.ok{color:#0c7a3e}#status.err{color:#b3261e}
+footer{background:var(--escuro);color:#9a9aa5;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:620px){.row{grid-template-columns:1fr}.hero{padding:60px 0}section{padding:54px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Rapid<span>Rota</span></a>
+  <a class="btn sm" href="#contato">Quero uma proposta</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Sua rota diária de entregas, <em>no mesmo horário, todo dia</em>.</h1>
+  <p>Uma van com motorista passa na sua empresa em horário combinado, coleta e entrega onde você precisar em Goiânia, Aparecida e Anápolis. Preço fixo por mês, sem contratar funcionário nem manter carro.</p>
+  <a class="btn" href="#contato">Receber proposta em 24 h</a>
+  <small>Feito para empresas que entregam todo dia, mas não têm volume para uma transportadora grande.</small>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Como funciona</h2>
+  <p class="sub">Você não chama frete toda vez. A rota já está combinada e a van aparece.</p>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><b>Você conta a sua rotina</b><p>Quantas entregas ou coletas por dia, para quais bairros e cidades, e em que horário.</p></div>
+    <div class="card"><span class="num">2</span><b>Montamos a rota fixa</b><p>Definimos horários de passagem e um preço mensal fechado, sem surpresa por quilômetro.</p></div>
+    <div class="card"><span class="num">3</span><b>A van passa todo dia</b><p>Coleta, entrega e confirma por WhatsApp com foto ou assinatura de quem recebeu.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Para quem é</h2>
+  <p class="sub">Negócios com entrega recorrente e pequena, em que atraso custa caro.</p>
+  <div class="tags">
+    <span class="tag">Laboratórios de prótese dentária</span>
+    <span class="tag">Laboratórios clínicos e de patologia</span>
+    <span class="tag">Farmácias de manipulação</span>
+    <span class="tag">Distribuidoras de medicamentos</span>
+    <span class="tag">Autopeças para oficinas</span>
+    <span class="tag">Gráficas</span>
+    <span class="tag">Embalagens e descartáveis</span>
+    <span class="tag">Óticas com laboratório</span>
+    <span class="tag">Confecções da Região da 44</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Por que não o motoboy ou o funcionário de sempre</h2>
+  <p class="sub">Comparação com as formas mais comuns de resolver a entrega hoje.</p>
+  <table class="compare">
+    <tr><th></th><th>Funcionário com carro</th><th>Motoboy por chamada</th><th>RapidRota</th></tr>
+    <tr><td>Custo previsível</td><td>Salário, encargos, combustível, manutenção</td><td>Varia a cada corrida</td><td class="ok">Preço fixo mensal</td></tr>
+    <tr><td>Volume e caixas grandes</td><td>Depende do carro</td><td>Limitado ao baú</td><td class="ok">Van de carga</td></tr>
+    <tr><td>Horário garantido</td><td>Se ninguém faltar</td><td>Depende de quem aceitar</td><td class="ok">Rota com horário combinado</td></tr>
+    <tr><td>Comprovante de entrega</td><td>Nem sempre</td><td>Nem sempre</td><td class="ok">Foto ou assinatura no WhatsApp</td></tr>
+  </table>
+</div></section>
+
+<section class="alt" id="contato"><div class="wrap">
+  <h2>Peça uma proposta</h2>
+  <p class="sub">Responda em 1 minuto. Mandamos a rota e o preço mensal em até 24 horas úteis.</p>
+  <form id="f" autocomplete="on">
+    <div class="row">
+      <div><label for="nome">Seu nome</label><input id="nome" name="nome" required></div>
+      <div><label for="empresa">Empresa</label><input id="empresa" name="empresa" required></div>
+    </div>
+    <div class="row">
+      <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" required placeholder="(62) 9 0000-0000"></div>
+      <div><label for="email">E-mail</label><input id="email" name="email" type="email"></div>
+    </div>
+    <div class="row">
+      <div><label for="segmento">Segmento</label>
+        <select id="segmento" name="segmento" required>
+          <option value="">Escolha</option>
+          <option>Laboratório de prótese dentária</option><option>Laboratório clínico ou patologia</option>
+          <option>Farmácia ou distribuidora de medicamentos</option><option>Autopeças</option>
+          <option>Gráfica</option><option>Embalagens e descartáveis</option><option>Ótica</option>
+          <option>Confecção ou atacado</option><option>Outro</option>
+        </select></div>
+      <div><label for="volume">Entregas ou coletas por dia</label>
+        <select id="volume" name="volume" required>
+          <option value="">Escolha</option><option>1 a 5</option><option>6 a 15</option><option>16 a 30</option><option>Mais de 30</option><option>Algumas por semana</option>
+        </select></div>
+    </div>
+    <div><label for="rota">Para onde vão as entregas?</label><textarea id="rota" name="rota" placeholder="Ex.: Setor Bueno, Campinas, Aparecida, Anápolis..."></textarea></div>
+    <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="enviar">Quero minha proposta</button>
+    <div id="status" role="status"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:#fff">RapidRota</b>, rotas diárias de entrega em Goiânia e região.</div>
+  <div>Goiânia, GO</div>
+</div></footer>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzQglqxH4Wib7HZrS2ho0v0L4rY8EuUsZOGr1c54PYKBR7VVrCBVDLfihKVJxf0Ddhc/exec";
+const f = document.getElementById('f'), st = document.getElementById('status'), bt = document.getElementById('enviar');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (f.site.value) return;
+  bt.disabled = true; st.className = ''; st.textContent = 'Enviando...';
+  const d = new URLSearchParams(new FormData(f));
+  d.delete('site'); d.append('origem', location.search.slice(1) || 'direto');
+  try {
+    await fetch(ENDPOINT, {method: 'POST', mode: 'no-cors', body: d});
+    st.className = 'ok'; st.textContent = 'Recebido! Vamos te chamar no WhatsApp em até 24 horas úteis.';
+    f.reset();
+  } catch (err) {
+    st.className = 'err'; st.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.';
+  }
+  bt.disabled = false;
+});
+</script>
+</body>
+</html>
