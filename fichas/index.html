@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CLF Atlas · Fichas de empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071129;--gold:#B08D4F;--ink:#1A1D24;--gray:#5b6170;--line:#E6E0D2;--band:#FAF7F0;--ok:#1f7a4d;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(176,141,79,.5)}
+.logo{font:600 20px Inter,sans-serif;letter-spacing:.02em}.logo b{font-style:italic;color:var(--gold)}
+.top span{color:#c9cdd8;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;padding:36px 0 40px;align-items:start}
+h1{font:700 40px/1.08 "Libre Caslon Text",Georgia,serif;margin:0 0 14px}
+.hero p{color:#c9cdd8;margin:0 0 10px;max-width:60ch}
+.card{background:#fff;color:var(--ink);border-radius:10px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:150px;font:16px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+textarea:focus,button:focus-visible,.file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button,.file{min-height:44px;border-radius:8px;border:0;padding:0 18px;font:600 15px Inter,sans-serif;cursor:pointer}
+.go{background:var(--navy);color:#fff}.go:disabled{opacity:.5;cursor:default}
+.sec{background:var(--band);color:var(--navy);border:1px solid var(--line)}
+.file{display:inline-flex;align-items:center;background:var(--band);color:var(--navy);border:1px solid var(--line)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.hint{font-size:13px;color:var(--gray);margin-top:8px}
+main{padding:28px 0 60px}
+.status{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.status h2{font:700 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:0}
+.bar{height:8px;background:var(--band);border-radius:4px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.tot div{background:var(--band);border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px}
+.tot small{display:block;color:var(--gray);font-size:13px}.tot b{font-size:22px;color:var(--navy)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--gray);font-weight:600;border-bottom:2px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--gray);font-size:13px}
+.st{font-size:13px;color:var(--gray)}.st.ok{color:var(--ok)}.st.err{color:var(--err)}
+.pdf{min-height:36px;padding:0 12px;font-size:14px;background:var(--navy);color:#fff}
+.empty{color:var(--gray);padding:30px 0;text-align:center}
+footer{border-top:1px solid var(--line);color:var(--gray);font-size:13px;padding:18px 0 30px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}h1{font-size:32px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--gray);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="logo">CLF <b>ATLAS</b></div><span>Fichas de empresas</span></div>
+  <div class="hero">
+   <div>
+    <h1>Cole os CNPJs e receba a ficha de cada empresa</h1>
+    <p>Para cada CNPJ, o painel busca o cadastro na Receita Federal e conta os processos em que a empresa aparece no polo passivo do Diário de Justiça Eletrônico Nacional (DJEN/CNJ), desde 2023.</p>
+    <p>Depois é só baixar a ficha em PDF de cada empresa, ou todas juntas num arquivo só.</p>
+   </div>
+   <form class="card" id="f">
+    <label for="cnpjs">CNPJs, um por linha (com ou sem pontuação)</label>
+    <textarea id="cnpjs" placeholder="05.443.740/0001-16&#10;03.386.638/0001-09"></textarea>
+    <div class="row">
+     <button class="go" id="go" type="submit">Gerar fichas</button>
+     <label class="file" for="arq">Subir planilha<input id="arq" type="file" accept=".xlsx,.xls,.csv,.txt"></label>
+    </div>
+    <div class="hint" id="hint">Aceita planilha Excel (.xlsx) ou CSV: o painel acha os CNPJs sozinho, em qualquer coluna.</div>
+   </form>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="status"><h2 id="tit">Resultados</h2>
+  <div class="row" style="margin:0"><button class="sec" id="all" type="button" disabled>Baixar todas em um PDF</button><button class="sec" id="csv" type="button" disabled>Baixar planilha</button></div></div>
+ <div class="bar"><i id="prog"></i></div>
+ <div class="tot" id="tot"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Empresa</th><th>Quem assina</th><th>Polo passivo</th><th>Trabalhistas</th><th>Potencial</th><th>Ficha</th></tr></thead><tbody id="tb"><tr><td colspan="6" class="empty">Os resultados aparecem aqui.</td></tr></tbody></table></div>
+</main>
+<footer class="wrap">Estimativa de estudo interno: processos no polo passivo × R$ 7.500,00, sujeita a comprovação nos autos e nos extratos judiciais. Empresas muito grandes podem levar alguns minutos.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const VALOR=7500, CORTE=20, PAUSA=400, LIMITE=10000, DJEN='https://comunicaapi.pje.jus.br/api/v1/comunicacao';
+const UF={AC:["Acre",14],AL:["Alagoas",19],AP:["Amapá",8],AM:["Amazonas",11],BA:["Bahia",5],CE:["Ceará",7],DF:["Distrito Federal",10],ES:["Espírito Santo",17],GO:["Goiás",18],MA:["Maranhão",16],MT:["Mato Grosso",23],MS:["Mato Grosso do Sul",24],MG:["Minas Gerais",3],PA:["Pará",8],PB:["Paraíba",13],PR:["Paraná",9],PE:["Pernambuco",6],PI:["Piauí",22],RJ:["Rio de Janeiro",1],RN:["Rio Grande do Norte",21],RS:["Rio Grande do Sul",4],RO:["Rondônia",14],RR:["Roraima",11],SC:["Santa Catarina",12],SP:["São Paulo",15],SE:["Sergipe",20],TO:["Tocantins",10]};
+const TRT2=new Set("SAO PAULO|GUARULHOS|OSASCO|SANTO ANDRE|SAO BERNARDO DO CAMPO|SAO CAETANO DO SUL|DIADEMA|MAUA|RIBEIRAO PIRES|RIO GRANDE DA SERRA|BARUERI|CARAPICUIBA|COTIA|ITAPEVI|JANDIRA|SANTANA DE PARNAIBA|TABOAO DA SERRA|EMBU DAS ARTES|ITAPECERICA DA SERRA|MOGI DAS CRUZES|SUZANO|ITAQUAQUECETUBA|FERRAZ DE VASCONCELOS|POA|ARUJA|FRANCO DA ROCHA|CAIEIRAS|FRANCISCO MORATO|MAIRIPORA|CAJAMAR|SANTOS|SAO VICENTE|GUARUJA|CUBATAO|PRAIA GRANDE".split("|"));
+const ACENTO={"GOIANIA":"Goiânia","GOIAS":"Goiás","BRASILIA":"Brasília","BELEM":"Belém","MACEIO":"Maceió","VITORIA":"Vitória","FLORIANOPOLIS":"Florianópolis","CUIABA":"Cuiabá","MACAPA":"Macapá","SAO LUIS":"São Luís","JOAO PESSOA":"João Pessoa","SAO PAULO":"São Paulo","ANAPOLIS":"Anápolis","UBERLANDIA":"Uberlândia","MARINGA":"Maringá","NITEROI":"Niterói","JUNDIAI":"Jundiaí","RIBEIRAO PRETO":"Ribeirão Preto","SAO JOSE DOS CAMPOS":"São José dos Campos","SANTO ANDRE":"Santo André","SAO BERNARDO DO CAMPO":"São Bernardo do Campo","APARECIDA DE GOIANIA":"Aparecida de Goiânia","SAO JOSE":"São José"};
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sem=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x00-\x7F]/g,'').toUpperCase().trim();
+const nucleo=n=>sem(n).replace(/[^A-Z0-9 ]/g,' ').replace(/\b(LTDA|S A|SA|EIRELI|ME|EPP|CIA|COMPANHIA|EM RECUPERACAO JUDICIAL)\b/g,' ').replace(/\s+/g,' ').trim();
+const mesma=(alvo,nome)=>{const n=String(nome??'').replace(/^\s*\d+\s*[.)-]\s*/,'').replace(/\s*\([^)]*\)\s*$/,'');return !!alvo&&nucleo(n)===alvo};
+const passivo=p=>["P","PASSIVO","POLO PASSIVO","REU","REQUERIDO","RECLAMADO","EXECUTADO"].includes(sem(p));
+const fmt=d=>`${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12)}`;
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/ /g,' ');
+const hoje=new Date(), iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const hojeBR=`${String(hoje.getDate()).padStart(2,'0')}/${String(hoje.getMonth()+1).padStart(2,'0')}/${hoje.getFullYear()}`;
+const hojeExt=`${hoje.getDate()} de ${MESES[hoje.getMonth()]} de ${hoje.getFullYear()}`;
+const cidade=c=>{const s=sem(c);if(ACENTO[s])return ACENTO[s];return String(c||'').toLowerCase().split(/\s+/).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ').replace(/ (De|Da|Do|Das|Dos|E) /g,m=>m.toLowerCase())};
+function valido(d){if(d.length!==14||new Set(d).size===1)return false;const dv=n=>{const p=[...Array(n-8).keys()].map(i=>n-7-i).concat([9,8,7,6,5,4,3,2]).slice(-n);let s=0;for(let i=0;i<n;i++)s+=+d[i]*p[i];const r=s%11;return r<2?0:11-r};return dv(12)===+d[12]&&dv(13)===+d[13]}
+function achar(txt){const out=[];for(const m of String(txt).matchAll(/\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}|\b\d{13,14}\b/g)){let d=m[0].replace(/\D/g,'');if(d.length===13)d='0'+d;if(valido(d))out.push(d)}return [...new Set(out)]}
+
+async function getJSON(url,tent=8){for(let i=0;i<tent;i++){try{const r=await fetch(url,{cache:'no-store'});if(r.ok)return await r.json();if(r.status===404)throw Object.assign(new Error('404'),{fim:true});if(![429,500,502,503,504].includes(r.status))throw Object.assign(new Error('HTTP '+r.status),{fim:true})}catch(e){if(e.fim||i===tent-1)throw e}await sleep(3000*(i+1))}}
+
+async function receita(d){
+ let j=null;
+ for(const u of[`https://brasilapi.com.br/api/cnpj/v1/${d}`,`https://minhareceita.org/${d}`]){try{j=await getJSON(u,4);if(j&&j.razao_social)break;j=null}catch(e){j=null}}
+ if(!j)throw new Error('CNPJ não encontrado na Receita');
+ const qsa=j.qsa||[];let assina='',cargo='';
+ for(const s of qsa)if(s.nome_representante_legal&&/administrador/i.test(s.qualificacao_representante_legal||'')){assina=s.nome_representante_legal;cargo='administrador';break}
+ if(!assina)for(const pad of['administrador','presidente','diretor','s[óo]cio','']){const s=qsa.find(s=>new RegExp(pad,'i').test(s.qualificacao_socio||''));if(s){assina=s.nome_socio;cargo=(s.qualificacao_socio||'').replace(/^s[óo]cio-/i,'').toLowerCase();break}}
+ let email=(j.email||'').toLowerCase(),tel='';const t=String(j.ddd_telefone_1||'').replace(/\D/g,'');
+ if(t.length>=10)tel=`(${t.slice(0,2)}) ${t.slice(2,-4)}-${t.slice(-4)}`;
+ if(!email){try{const c=await getJSON(`https://open.cnpja.com/office/${d}`,2);email=((c.emails||[])[0]?.address||'').toLowerCase();const ph=(c.phones||[])[0];if(!tel&&ph?.number)tel=`(${ph.area}) ${ph.number.slice(0,-4)}-${ph.number.slice(-4)}`}catch(e){}}
+ return{razao:j.razao_social,cidade:cidade(j.municipio),uf:j.uf||'',assina,cargo,email,tel};
+}
+
+const q=o=>DJEN+'?'+new URLSearchParams(o);
+async function contagem(nome,a,b){return(await getJSON(q({nomeParte:nome,itensPorPagina:1,pagina:1,dataDisponibilizacaoInicio:iso(a),dataDisponibilizacaoFim:iso(b)}))).count||0}
+async function janelas(nome,a,b,out){const n=await contagem(nome,a,b);await sleep(PAUSA/2);if(!n)return out;if(n>=LIMITE&&a<b){const m=new Date((a.getTime()+b.getTime())/2);m.setHours(0,0,0,0);const m2=new Date(m);m2.setDate(m2.getDate()+1);await janelas(nome,a,m,out);await janelas(nome,m2,b,out)}else out.push([a,b,n]);return out}
+
+async function contarDJEN(razao,onProg){
+ const alvo=nucleo(razao),pas=new Map(),trab=new Set();
+ const ini=new Date(2023,0,1),fim=new Date(hoje);fim.setHours(0,0,0,0);
+ const js=await janelas(razao,ini,fim,[]);const total=js.reduce((s,x)=>s+x[2],0);let lidas=0;
+ for(const[a,b,n]of js){let pag=1,got=0;
+  while(true){const j=await getJSON(q({nomeParte:razao,itensPorPagina:100,pagina:pag,dataDisponibilizacaoInicio:iso(a),dataDisponibilizacaoFim:iso(b)}));
+   const its=j.items||j.itens||[];
+   for(const it of its){const proc=String(it.numero_processo||it.numeroprocessocommascara||it.id).replace(/\D/g,'');const trib=sem(it.siglaTribunal||it.sigla_tribunal||'');
+    const meus=(it.destinatarios||[]).filter(x=>mesma(alvo,x.nome));if(!meus.length)continue;
+    if(meus.some(x=>passivo(x.polo))){pas.set(proc,trib);if(trib.startsWith('TRT')||trib==='TST')trab.add(proc)}}
+   got+=its.length;lidas+=its.length;onProg(lidas,total);
+   if(!its.length||got>=Math.min(n,LIMITE))break;pag++;await sleep(PAUSA)}}
+ return{passivo:pas.size,trab:trab.size,pubs:total};
+}
+
+// ---------- PDF ----------
+function ficha(doc,e){
+ const W=595.28,H=841.89,M=52,X2=W-M,navy='#071129',gold='#B08D4F',cinza='#555555',ink='#1A1D24';
+ const esp=(t,x,y,cor=gold,size=7.5)=>{doc.setFont('helvetica','bold');doc.setFontSize(size);doc.setTextColor(cor);doc.text(t,x,y,{charSpace:1.4})};
+ const par=(t,x,y,w,{font='helvetica',st='normal',size=9,cor=cinza,lead=11.5}={})=>{doc.setFont(font,st);doc.setFontSize(size);doc.setTextColor(cor);for(const l of doc.splitTextToSize(t,w)){doc.text(l,x,y);y+=lead}return y};
+ let y=50;
+ esp('CLF PRIME · FICHA DA EMPRESA',M,y);
+ doc.setTextColor(navy);doc.setFont('helvetica','bolditalic');doc.setFontSize(15);doc.text('ATLAS',X2,y+2,{align:'right'});
+ const wA=doc.getTextWidth('ATLAS');doc.setFont('helvetica','normal');doc.text('CLF',X2-wA-5,y+2,{align:'right'});
+ doc.setDrawColor(gold);doc.setLineWidth(1.1);doc.line(M,y+12,X2,y+12);
+ y+=50;let size=22;doc.setFont('times','bold');doc.setTextColor(navy);
+ while(size>14){doc.setFontSize(size);if(doc.getTextWidth(e.razao)<=X2-M)break;size--}
+ doc.setFontSize(size);for(const l of doc.splitTextToSize(e.razao,X2-M)){doc.text(l,M,y);y+=size+2}
+ doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(cinza);doc.text([hojeExt,e.email,e.tel].filter(Boolean).join(' · '),M,y+2);
+ y+=26;doc.setFillColor(navy);doc.rect(M,y,X2-M,92,'F');
+ esp('POTENCIAL ESTIMADO',M+20,y+24);
+ doc.setTextColor('#FFFFFF');doc.setFont('times','bold');doc.setFontSize(27);doc.text(brl(e.potencial),M+20,y+56);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor('#C9CDD8');doc.text(`${e.passivo} processos no polo passivo × ${brl(VALOR)}`,M+20,y+76);
+ y+=114;
+ const linhas=[['CNPJ',fmt(e.cnpj)],['Local',`${e.cidade} · ${e.uf}`],['Processos no polo passivo',String(e.passivo)],['Valor por processo',brl(VALOR)],['Processos trabalhistas',String(e.trab)],['Fonte da contagem','DJEN/CNJ, '+hojeBR]];
+ linhas.forEach(([k,v],i)=>{if(i%2===0){doc.setFillColor('#FAF7F0');doc.rect(M,y-14,X2-M,21,'F')}
+  doc.setTextColor(cinza);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(k,M+10,y);
+  doc.setTextColor(ink);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(v,X2-10,y,{align:'right'});
+  doc.setDrawColor('#ECE7DB');doc.setLineWidth(.6);doc.line(M,y+7,X2,y+7);y+=21});
+ y+=8;const alto=e.trab>=CORTE;
+ const tit=alto?'PARECER · ROTA DA CORREGEDORIA':'PARECER · POUCOS TRABALHISTAS';
+ const txt=alto?`${e.trab} processos trabalhistas (${CORTE} ou mais): cabe a rota da Corregedoria, com pedido em bloco. Potencial a confirmar com a certidão do distribuidor.`:`Só ${e.trab} ${e.trab===1?'processo trabalhista':'processos trabalhistas'} (abaixo de ${CORTE}): a rota da Corregedoria não serve, seria processo a processo. Potencial a confirmar com a certidão do distribuidor.`;
+ doc.setFont('helvetica','normal');doc.setFontSize(9.5);const lin=doc.splitTextToSize(txt,X2-M-36),h=30+12*lin.length;
+ doc.setFillColor('#FBF3E2');doc.rect(M,y,X2-M,h,'F');doc.setFillColor(gold);doc.rect(M,y,3,h,'F');
+ esp(tit,M+18,y+15,'#8A6A2E');par(txt,M+18,y+29,X2-M-36,{size:9.5,cor:ink,lead:12});
+ y+=h+18;esp('DOCUMENTOS PARA SEGUIR A PARTIR DE AGORA',M,y);doc.setDrawColor('#ECE7DB');doc.line(M,y+6,X2,y+6);y+=20;
+ const t=e.trt,assina=e.assina?`${e.assina} (${e.cargo})`:'quem assina';
+ const docs=[
+  ['Contrato social com a última alteração, ou o contrato consolidado','Com a certidão simplificada da Junta Comercial emitida há menos de 30 dias. Nada vai à assinatura sem o contrato social conferido.'],
+  ['Documento de identidade com foto e CPF de quem assina',`CNH ou RG de ${assina}. O CPF é obrigatório para a assinatura eletrônica.`],
+  ['Comprovante de endereço recente de quem assina','Conta de consumo ou fatura dos últimos 90 dias, em nome de quem assina.'],
+  ['E-mail e celular de quem assina','Para receber o contrato de honorários e a procuração na assinatura eletrônica (Clicksign).'],
+  ['Se assinar por procurador: procuração pública e documentos do procurador','Procuração pública com poderes para contratar e constituir advogado, identidade, CPF e comprovante de endereço do procurador. O traslado original vai ao advogado.'],
+  ['Certidão do distribuidor da Justiça do Trabalho, processos ativos e baixados','Em nome da empresa, no foro onde houver mais processos'+(t?` (em regra, o TRT da ${t[1]}ª Região, ${t[0]})`:'')+'. Só a própria empresa consegue: o sócio, com identidade e contrato social, pede no balcão do fórum trabalhista e sai na hora. Não é certidão negativa. Sem ela nada é protocolado.'],
+  ['Certidões dos distribuidores da Justiça Estadual e da Justiça Federal, ativos e baixados','Da matriz e das filiais, no prazo de 20 dias da assinatura (cláusula 8ª-A do contrato).']];
+ docs.forEach(([b,d],i)=>{doc.setTextColor(gold);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(String(i+1),M+4,y);
+  doc.setTextColor(ink);doc.text(b,M+28,y);y=par(d,M+28,y+12,X2-M-40,{size:8.5,lead:10.5});
+  doc.setDrawColor('#ECE7DB');doc.line(M,y-3,X2,y-3);y+=12});
+ y+=4;y=par('Tudo em PDF (foto do documento salva em PDF serve). Depois disso a CLF envia para assinatura eletrônica o contrato de honorários de êxito e a procuração ad judicia. Sem custo inicial para a empresa: a CLF só recebe se a empresa receber.',M,y,X2-M,{st:'italic',size:8.5,lead:10.5});
+ par('Estimativa de estudo interno, sujeita a comprovação nos autos e nos extratos judiciais. Não é saldo confirmado.',M,y+8,X2-M,{size:8.5});
+}
+const nomeArq=e=>'Ficha_-_'+sem(e.razao).replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60)+'_'+e.cnpj.slice(-6)+'.pdf';
+function baixarUma(e){const doc=new jspdf.jsPDF({unit:'pt',format:'a4'});doc.setProperties({title:'Ficha - '+e.razao});ficha(doc,e);doc.save(nomeArq(e))}
+function baixarTodas(){const ok=res.filter(e=>e.passivo>0);if(!ok.length)return;const doc=new jspdf.jsPDF({unit:'pt',format:'a4'});ok.forEach((e,i)=>{if(i)doc.addPage();ficha(doc,e)});doc.save(`Fichas_CLF_${iso(hoje)}.pdf`)}
+function baixarCSV(){const L=[['Data','CNPJ','Razão social','Cidade','UF','Quem assina','Polo passivo','Trabalhistas','Potencial','Observação']];
+ for(const e of res)L.push([hojeBR,fmt(e.cnpj),e.razao||'',e.cidade||'',e.uf||'',e.assina||'',e.passivo??'',e.trab??'',e.potencial!=null?brl(e.potencial):'',e.obs||'']);
+ const csv='﻿'+L.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`Fichas_CLF_${iso(hoje)}.csv`;a.click()}
+
+// ---------- tela ----------
+let res=[],rodando=false;
+function linha(e,i){
+ const emp=`<strong>${esc(e.razao||fmt(e.cnpj))}</strong><small>${esc(fmt(e.cnpj))}${e.cidade?' · '+esc(e.cidade)+'/'+esc(e.uf):''}</small>`;
+ const st=e.erro?`<span class="st err">${esc(e.erro)}</span>`:e.passivo==null?`<span class="st">${esc(e.msg||'Na fila')}</span>`:e.passivo>0?`<button class="pdf" type="button" data-i="${i}">Baixar PDF</button>`:`<span class="st">Sem processos no polo passivo</span>`;
+ return `<tr><td>${emp}</td><td>${esc(e.assina||'')}</td><td class="n">${e.passivo??''}</td><td class="n">${e.trab??''}</td><td class="n">${e.potencial!=null?esc(brl(e.potencial)):''}</td><td>${st}</td></tr>`}
+function render(){
+ $('tb').innerHTML=res.length?res.map(linha).join(''):'<tr><td colspan="6" class="empty">Os resultados aparecem aqui.</td></tr>';
+ const fe=res.filter(e=>e.passivo!=null&&!e.erro),com=fe.filter(e=>e.passivo>0);
+ $('tot').innerHTML=res.length?[['Empresas consultadas',`${fe.length+res.filter(e=>e.erro).length} de ${res.length}`],['Com processos no polo passivo',com.length],['Processos no polo passivo',fe.reduce((s,e)=>s+e.passivo,0)],['Trabalhistas',fe.reduce((s,e)=>s+e.trab,0)],['Potencial somado',brl(fe.reduce((s,e)=>s+e.potencial,0))]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join(''):'';
+ $('all').disabled=rodando||!com.length;$('csv').disabled=rodando||!fe.length;
+}
+$('tb').addEventListener('click',ev=>{const b=ev.target.closest('button.pdf');if(b)baixarUma(res[+b.dataset.i])});
+$('all').addEventListener('click',baixarTodas);$('csv').addEventListener('click',baixarCSV);
+
+$('arq').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;let txt='';
+ try{if(/\.xlsx?$/i.test(f.name)){const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});for(const n of wb.SheetNames)txt+=XLSX.utils.sheet_to_csv(wb.Sheets[n],{FS:';'})+'\n'}else txt=await f.text()}catch(e){$('hint').textContent='Não consegui ler esse arquivo. Tente salvar como .xlsx ou .csv.';return}
+ const ds=achar(txt);$('hint').textContent=ds.length?`${ds.length} CNPJs encontrados em ${f.name}.`:`Nenhum CNPJ válido encontrado em ${f.name}.`;
+ if(ds.length){const atuais=achar($('cnpjs').value);$('cnpjs').value=[...new Set([...atuais,...ds])].map(fmt).join('\n')}ev.target.value=''});
+
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();if(rodando)return;
+ const ds=achar($('cnpjs').value);if(!ds.length){$('hint').textContent='Nenhum CNPJ válido. Confira os números.';return}
+ rodando=true;$('go').disabled=true;res=ds.map(cnpj=>({cnpj}));render();$('tit').scrollIntoView({behavior:'smooth'});
+ for(let i=0;i<res.length;i++){const e=res[i];$('tit').textContent=`Consultando ${i+1} de ${res.length}`;
+  try{e.msg='Buscando na Receita';render();Object.assign(e,await receita(e.cnpj));
+   e.msg='Contando processos';render();
+   const k=await contarDJEN(e.razao,(a,b)=>{e.msg=b?`Lendo publicações: ${a} de ${b}`:'Contando processos';$('prog').style.width=((i+(b?a/b:0))/res.length*100)+'%';render()});
+   e.passivo=k.passivo;e.trab=k.trab;e.potencial=k.passivo*VALOR;
+   const u=UF[e.uf];if(u)e.trt=[u[0],e.uf==='SP'&&TRT2.has(sem(e.cidade))?2:u[1]];
+   if(!k.passivo)e.obs='sem processo no polo passivo encontrado';
+  }catch(err){e.erro=err.message==='404'?'CNPJ não encontrado na Receita':'Erro na consulta: '+err.message;e.obs=e.erro}
+  $('prog').style.width=((i+1)/res.length*100)+'%';render();await sleep(PAUSA)}
+ rodando=false;$('go').disabled=false;$('tit').textContent='Resultados';render()});
+render();
+}
+</script>
+</body>
+</html>
