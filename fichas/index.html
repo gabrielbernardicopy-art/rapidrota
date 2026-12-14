@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>CLF Atlas · Fichas de empresas</title>
+<title>Fichas de empresas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--line);color:var(--gray);font-size:13px;padding
 <body>
 <header>
  <div class="wrap">
-  <div class="top"><div class="logo">CLF <b>ATLAS</b></div><span>Fichas de empresas</span></div>
+  <div class="top"><div class="logo">Fichas de empresas</div><span></span></div>
   <div class="hero">
    <div>
     <h1>Cole os CNPJs e receba a ficha de cada empresa</h1>
@@ -150,9 +150,7 @@ function ficha(doc,e){
  const esp=(t,x,y,cor=gold,size=7.5)=>{doc.setFont('helvetica','bold');doc.setFontSize(size);doc.setTextColor(cor);doc.text(t,x,y,{charSpace:1.4})};
  const par=(t,x,y,w,{font='helvetica',st='normal',size=9,cor=cinza,lead=11.5}={})=>{doc.setFont(font,st);doc.setFontSize(size);doc.setTextColor(cor);for(const l of doc.splitTextToSize(t,w)){doc.text(l,x,y);y+=lead}return y};
  let y=50;
- esp('CLF PRIME · FICHA DA EMPRESA',M,y);
- doc.setTextColor(navy);doc.setFont('helvetica','bolditalic');doc.setFontSize(15);doc.text('ATLAS',X2,y+2,{align:'right'});
- const wA=doc.getTextWidth('ATLAS');doc.setFont('helvetica','normal');doc.text('CLF',X2-wA-5,y+2,{align:'right'});
+ esp('FICHA DA EMPRESA',M,y);
  doc.setDrawColor(gold);doc.setLineWidth(1.1);doc.line(M,y+12,X2,y+12);
  y+=50;let size=22;doc.setFont('times','bold');doc.setTextColor(navy);
  while(size>14){doc.setFontSize(size);if(doc.getTextWidth(e.razao)<=X2-M)break;size--}
@@ -187,16 +185,16 @@ function ficha(doc,e){
  docs.forEach(([b,d],i)=>{doc.setTextColor(gold);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(String(i+1),M+4,y);
   doc.setTextColor(ink);doc.text(b,M+28,y);y=par(d,M+28,y+12,X2-M-40,{size:8.5,lead:10.5});
   doc.setDrawColor('#ECE7DB');doc.line(M,y-3,X2,y-3);y+=12});
- y+=4;y=par('Tudo em PDF (foto do documento salva em PDF serve). Depois disso a CLF envia para assinatura eletrônica o contrato de honorários de êxito e a procuração ad judicia. Sem custo inicial para a empresa: a CLF só recebe se a empresa receber.',M,y,X2-M,{st:'italic',size:8.5,lead:10.5});
+ y+=4;y=par('Tudo em PDF (foto do documento salva em PDF serve). Depois disso o escritório envia para assinatura eletrônica o contrato de honorários de êxito e a procuração ad judicia. Sem custo inicial para a empresa: o escritório só recebe se a empresa receber.',M,y,X2-M,{st:'italic',size:8.5,lead:10.5});
  par('Estimativa de estudo interno, sujeita a comprovação nos autos e nos extratos judiciais. Não é saldo confirmado.',M,y+8,X2-M,{size:8.5});
 }
 const nomeArq=e=>'Ficha_-_'+sem(e.razao).replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60)+'_'+e.cnpj.slice(-6)+'.pdf';
 function baixarUma(e){const doc=new jspdf.jsPDF({unit:'pt',format:'a4'});doc.setProperties({title:'Ficha - '+e.razao});ficha(doc,e);doc.save(nomeArq(e))}
-function baixarTodas(){const ok=res.filter(e=>e.passivo>0);if(!ok.length)return;const doc=new jspdf.jsPDF({unit:'pt',format:'a4'});ok.forEach((e,i)=>{if(i)doc.addPage();ficha(doc,e)});doc.save(`Fichas_CLF_${iso(hoje)}.pdf`)}
+function baixarTodas(){const ok=res.filter(e=>e.passivo>0);if(!ok.length)return;const doc=new jspdf.jsPDF({unit:'pt',format:'a4'});ok.forEach((e,i)=>{if(i)doc.addPage();ficha(doc,e)});doc.save(`Fichas_${iso(hoje)}.pdf`)}
 function baixarCSV(){const L=[['Data','CNPJ','Razão social','Cidade','UF','Quem assina','Polo passivo','Trabalhistas','Potencial','Observação']];
  for(const e of res)L.push([hojeBR,fmt(e.cnpj),e.razao||'',e.cidade||'',e.uf||'',e.assina||'',e.passivo??'',e.trab??'',e.potencial!=null?brl(e.potencial):'',e.obs||'']);
  const csv='﻿'+L.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`Fichas_CLF_${iso(hoje)}.csv`;a.click()}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`Fichas_${iso(hoje)}.csv`;a.click()}
 
 // ---------- tela ----------
 let res=[],rodando=false;
