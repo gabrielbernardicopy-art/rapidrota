@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#008069">
+<title>Robô</title>
+<style>
+:root{--head:#008069;--bg:#efeae2;--me:#d9fdd3;--them:#fff;--ink:#111b21;--sub:#667781}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#d1d7db;display:flex;justify-content:center}
+.app{width:100%;max-width:820px;height:100dvh;display:flex;flex-direction:column;background:var(--bg);box-shadow:0 0 20px rgba(0,0,0,.15)}
+header{background:var(--head);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.av{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+header b{display:block;font-size:17px}header small{color:#d6f2ec;font-size:13px}
+#msgs{flex:1;overflow-y:auto;padding:14px 4% 10px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
+.day{text-align:center;margin:10px 0}.day span{background:#fff;color:var(--sub);font-size:12.5px;padding:5px 12px;border-radius:8px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.b{max-width:82%;width:fit-content;padding:6px 9px 4px;border-radius:8px;margin:3px 0;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.b.robo{background:var(--them);border-top-left-radius:0}
+.b.rogerio{background:var(--me);margin-left:auto;border-top-right-radius:0}
+.b .h{display:block;text-align:right;font-size:11.5px;color:var(--sub);margin-top:2px}
+.b .ok{color:#53bdeb}.b .err{color:#c0392b;font-size:12.5px;display:block;cursor:pointer}
+.b a.arq{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.05);border-radius:6px;padding:8px 10px;margin-bottom:4px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+.b a{color:#027eb5}
+footer{display:flex;align-items:flex-end;gap:8px;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#f0f2f5}
+.box{flex:1;display:flex;align-items:flex-end;background:#fff;border-radius:22px;padding:4px 6px 4px 14px}
+textarea{flex:1;border:0;outline:0;resize:none;font:16px/1.4 inherit;font-family:inherit;max-height:140px;padding:8px 0;background:transparent;color:var(--ink)}
+.clip{width:40px;height:40px;color:var(--sub);cursor:pointer;display:grid;place-items:center;border-radius:50%;flex:none}
+.clip input{display:none}
+.send{width:48px;height:48px;border:0;border-radius:50%;background:var(--head);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.send:disabled{opacity:.5}
+button:focus-visible,.clip:focus-within{outline:3px solid #25d366;outline-offset:2px}
+.anexo{font-size:13px;color:var(--sub);padding:0 14px 6px;background:#f0f2f5}
+.anexo button{border:0;background:none;color:#c0392b;cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+ <header>
+  <div class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#008069" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3.2" r="1"/><circle cx="9" cy="13" r="1.3" fill="#008069"/><circle cx="15" cy="13" r="1.3" fill="#008069"/><path d="M9.5 16.5h5"/><path d="M2 12v3M22 12v3"/></svg></div>
+  <div><b>Robô</b><small id="st">online</small></div>
+ </header>
+ <div id="msgs" aria-live="polite"></div>
+ <div class="anexo" id="anx" hidden></div>
+ <footer>
+  <div class="box">
+   <textarea id="t" rows="1" placeholder="Mensagem" aria-label="Mensagem"></textarea>
+   <label class="clip" title="Anexar arquivo" aria-label="Anexar arquivo"><input id="f" type="file"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></label>
+  </div>
+  <button class="send" id="s" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+ </footer>
+</div>
+<script>
+{
+const API='https://robo-chat.hubla.workers.dev';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const BOAS={id:'boas-vindas',de:'robo',t:0,texto:'Olá Rogério, aqui é o robô! 🤖\n\nSe você precisar de qualquer coisa, me mande mensagem por aqui que eu resolvo pra você.\n\nPra fichas de empresas, é só mandar os CNPJs (um por linha) ou anexar a planilha no clipe.'};
+let servidor=[],locais=[];
+const hora=t=>t?new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+const dia=t=>{if(!t)return'';const d=new Date(t),h=new Date(),y=new Date();y.setDate(h.getDate()-1);
+ if(d.toDateString()===h.toDateString())return'Hoje';if(d.toDateString()===y.toDateString())return'Ontem';return d.toLocaleDateString('pt-BR')};
+function lista(){
+ const out=[BOAS];const todas=[...servidor,...locais].sort((a,b)=>a.t-b.t);
+ for(let i=0;i<todas.length;i++){const m=todas[i];out.push(m);
+  // aviso automático depois da 1ª mensagem do Rogério de cada sequência, enquanto o robô não respondeu
+  if(m.de==='rogerio'&&!m.falhou&&(i===0||todas[i-1].de!=='rogerio')){const prox=todas.slice(i+1).find(x=>x.de==='robo');
+   out.push({id:'auto-'+m.id,de:'robo',t:m.t+1,texto:prox?'Recebi! Já estou cuidando.':'Recebi! Já estou cuidando e te respondo aqui mesmo.'})}}
+ return out}
+function render(){
+ const box=$('msgs'),embaixo=box.scrollHeight-box.scrollTop-box.clientHeight<80;let ult='';
+ box.innerHTML=lista().map(m=>{const d=dia(m.t);let s='';if(d&&d!==ult){s+=`<div class="day"><span>${d}</span></div>`;ult=d}
+  const arq=m.arquivo?`<a class="arq" href="${m.arquivo.local?'#':API+'/arquivo/'+encodeURIComponent(m.id)}" ${m.arquivo.local?'':'target="_blank" rel="noopener"'}>📄 ${esc(m.arquivo.nome)}</a>`:'';
+  const tick=m.de==='rogerio'?(m.falhou?'':m.pend?' 🕓':' <span class="ok">✓✓</span>'):'';
+  const err=m.falhou?`<span class="err" data-r="${esc(m.id)}">Não foi enviada, toque para tentar de novo</span>`:'';
+  return s+`<div class="b ${m.de}">${arq}${m.texto?linkify(m.texto):''}${err}<span class="h">${hora(m.t)}${tick}</span></div>`}).join('');
+ if(embaixo||render.primeira){box.scrollTop=box.scrollHeight;render.primeira=false}}
+render.primeira=true;
+async function atualizar(){try{const r=await fetch(API+'/conversa',{cache:'no-store'});const j=await r.json();
+ const n=JSON.stringify(j.msgs.map(m=>m.id));if(n!==atualizar.ult){atualizar.ult=n;servidor=j.msgs;render()}$('st').textContent='online'}
+ catch(e){$('st').textContent='sem conexão, tentando de novo…'}}
+let arquivo=null;
+$('f').addEventListener('change',e=>{const f=e.target.files[0]||null;if(f&&f.size>5e6){alertar('Arquivo grande demais (máx. 5 MB).');e.target.value='';return}
+ arquivo=f;$('anx').hidden=!f;if(f)$('anx').innerHTML=`📎 ${esc(f.name)} <button type="button" id="rm">remover</button>`});
+function alertar(t){$('anx').hidden=false;$('anx').textContent=t;setTimeout(()=>{if(!arquivo)$('anx').hidden=true},4000)}
+$('anx').addEventListener('click',e=>{if(e.target.id==='rm'){arquivo=null;$('f').value='';$('anx').hidden=true}});
+const t=$('t');t.addEventListener('input',()=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px'});
+t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();enviar()}});
+$('s').addEventListener('click',()=>enviar());
+$('msgs').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.r;if(id){const m=locais.find(x=>x.id===id);if(m){m.falhou=false;m.pend=true;render();mandar(m)}}});
+const b64=f=>new Promise((ok,er)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=er;r.readAsDataURL(f)});
+async function enviar(){
+ const texto=t.value.trim();if(!texto&&!arquivo)return;
+ const m={id:'local-'+Date.now(),de:'rogerio',t:Date.now(),texto,pend:true,arquivo:arquivo?{nome:arquivo.name,local:true}:null,corpo:{texto}};
+ if(arquivo)m.corpo.arquivo={nome:arquivo.name,tipo:arquivo.type||'application/octet-stream',base64:await b64(arquivo)};
+ t.value='';t.style.height='auto';arquivo=null;$('f').value='';$('anx').hidden=true;
+ locais.push(m);render();$('msgs').scrollTop=1e9;mandar(m)}
+async function mandar(m){
+ try{const r=await fetch(API+'/enviar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m.corpo)});
+  const j=await r.json();if(!r.ok)throw new Error(j.erro||r.status);
+  locais=locais.filter(x=>x!==m);if(!servidor.some(x=>x.id===j.id))servidor.push(j);render();$('msgs').scrollTop=1e9}
+ catch(e){m.pend=false;m.falhou=true;render()}}
+render();atualizar();setInterval(atualizar,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizar()});
+}
+</script>
+</body>
+</html>
